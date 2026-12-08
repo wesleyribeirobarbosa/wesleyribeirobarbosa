@@ -1,5 +1,7 @@
 <img src="assets/boot.svg" width="100%" alt="Player BIOS. Wesley Ribeiro Barbosa: Senior Software Engineer and Tech Lead, 10+ years and 15,000+ commits, founder of Bytecode Studio. Skills: full-stack web, architecture and IoT, game development. Press start.">
 
+<img src="assets/stats.svg" width="100%" alt="Contributions in the last 12 months, streaks and public repositories, updated every day.">
+
 <br>
 
 <img src="assets/h-01.svg" width="100%" alt="Stage 01 / Player one: Code by day, worlds by night.">
@@ -31,10 +33,6 @@ Senior Software Engineer and Tech Lead with more than ten years of web and full-
 <img src="assets/inventory.svg" width="100%" alt="Engine: Three.js, WebGL, Canvas 2D, Web Audio. Languages: TypeScript, JavaScript, Node.js, Python. Backend and IoT: microservices, Kafka, Redis, gRPC, GraphQL, MQTT. Apps and ops: React, React Native, Docker, CI/CD, Elastic, Keycloak.">
 
 <br>
-
-<img src="assets/h-05.svg" width="100%" alt="Stage 05 / Save data: Progress so far.">
-
-<img src="assets/stats.svg" width="100%" alt="Contributions in the last 12 months, streaks and public repositories, updated every day.">
 
 <br>
 <br>

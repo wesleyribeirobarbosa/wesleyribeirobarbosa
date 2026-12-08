@@ -6,11 +6,10 @@ const CW = 0.6364; // Departure Mono advance, in em
 
 // ---------------------------------------------------------------------------------------------- boot screen
 function boot() {
-  const W = 840, H = 420, size = 15, cw = size * CW, x0 = 44, y0 = 50, lh = 24;
+  const W = 840, H = 396, size = 15, cw = size * CW, x0 = 44, y0 = 50, lh = 24;
   const o = C.osso, n = C.nevoa, f = C.faisca, r = C.rosa;
   const lines = [
     [['PLAYER BIOS v2.026', o], ['   (c) Wesley Ribeiro Barbosa', n]],
-    [['MEMORY ............ ', n], ['640K ', o], ['OK', f], ['  (should be enough)', n]],
     [['LOADING PLAYER ONE...', o]],
     [['  NAME ............ ', n], ['WESLEY RIBEIRO BARBOSA', o]],
     [['  CLASS ........... ', n], ['SENIOR SOFTWARE ENGINEER', o]],
@@ -55,7 +54,7 @@ function boot() {
     t += dur + 0.07;
   });
   // monogram instead of a logo: the profile is about the player
-  const cx = W - 44 - 120, cy = 210;
+  const cx = W - 44 - 120, cy = 198;
   const logo = `<g class="logo" style="animation-delay:${(t * 0.35).toFixed(2)}s">
 <text x="${cx}" y="${cy}" text-anchor="middle" font-family="${F.arcade}" font-size="68" fill="${C.osso}">WRB</text>
 <rect x="${cx + 92}" y="${cy - 12}" width="12" height="12" fill="${C.faisca}" class="spark"/>
@@ -321,7 +320,6 @@ write('assets/h-01.svg', header(1, 'PLAYER ONE', 'Code by day, [worlds] by night
 write('assets/h-02.svg', header(2, 'SKILL TREE', 'Skills [unlocked].'));
 write('assets/h-03.svg', header(3, 'SIDE QUEST', 'Founder of [Bytecode Studio].'));
 write('assets/h-04.svg', header(4, 'INVENTORY', "What's in the [bag]."));
-write('assets/h-05.svg', header(5, 'SAVE DATA', 'Progress [so far].'));
 write('assets/player.svg', player());
 write('assets/skills.svg', skills());
 write('assets/bytecode.svg', bytecode());
