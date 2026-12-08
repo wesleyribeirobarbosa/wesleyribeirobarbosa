@@ -1,25 +1,26 @@
 // Builds the static SVGs of the profile README (in the Bytecode Studio visual language).
 //   node scripts/build.mjs        (the stats card is scripts/stats.mjs, run daily by the workflow)
-import { C, F, fonts, esc, svg, pixelRect, pixelArrow, mark, brackets, TEXTURE, wrap, write } from './brand.mjs';
+import { C, F, fonts, dataUri, esc, svg, pixelRect, pixelArrow, mark, brackets, TEXTURE, wrap, write } from './brand.mjs';
 
 const CW = 0.6364; // Departure Mono advance, in em
 
 // ---------------------------------------------------------------------------------------------- boot screen
 function boot() {
-  const W = 840, H = 396, size = 15, cw = size * CW, x0 = 44, y0 = 50, lh = 24;
+  const W = 840, H = 420, size = 15, cw = size * CW, x0 = 44, y0 = 50, lh = 24;
   const o = C.osso, n = C.nevoa, f = C.faisca, r = C.rosa;
   const lines = [
-    [['PLAYER BIOS v2.026', o], ['   (c) Wesley Ribeiro Barbosa', n]],
+    [['PLAYER BIOS', o], ['   (c) Wesley Ribeiro Barbosa', n]],
     [['LOADING PLAYER ONE...', o]],
     [['  NAME ............ ', n], ['WESLEY RIBEIRO BARBOSA', o]],
     [['  CLASS ........... ', n], ['SENIOR SOFTWARE ENGINEER', o]],
     [['  ROLE ............ ', n], ['TECH LEAD', f]],
-    [['  XP .............. ', n], ['10+ YEARS · 15,000+ COMMITS', o]],
+    [['  XP .............. ', n], ['10+ YEARS', o]],
     [['  SIDE QUEST ...... ', n], ['FOUNDER @ BYTECODE STUDIO', o]],
     [['CHECKING SKILLS...', o]],
     [['  [01] FULL-STACK WEB ....... ', n], ['OK', f]],
-    [['  [02] ARCHITECTURE · IOT ... ', n], ['OK', f]],
-    [['  [03] GAME DEVELOPMENT ..... ', n], ['OK', f]],
+    [['  [02] CLOUD · AWS .......... ', n], ['OK', f]],
+    [['  [03] IOT · ARCHITECTURE ... ', n], ['OK', f]],
+    [['  [04] GAME DEVELOPMENT ..... ', n], ['OK', f]],
     [['SPARK ............. ', n], ['ON', f]],
     [],
     [['PRESS START', o]],
@@ -54,7 +55,7 @@ function boot() {
     t += dur + 0.07;
   });
   // monogram instead of a logo: the profile is about the player
-  const cx = W - 44 - 120, cy = 198;
+  const cx = W - 44 - 120, cy = 210;
   const logo = `<g class="logo" style="animation-delay:${(t * 0.35).toFixed(2)}s">
 <text x="${cx}" y="${cy}" text-anchor="middle" font-family="${F.arcade}" font-size="68" fill="${C.osso}">WRB</text>
 <rect x="${cx + 92}" y="${cy - 12}" width="12" height="12" fill="${C.faisca}" class="spark"/>
@@ -75,7 +76,7 @@ ${brackets(14, 14, W - 28, H - 28, 22, 3, C.faisca)}
 ${body}
 ${logo}
 <rect width="${W}" height="${H}" fill="url(#scan)"/>`,
-    { title: 'Player BIOS: Wesley Ribeiro Barbosa, Senior Software Engineer, Tech Lead, 10+ years, 15,000+ commits, founder of Bytecode Studio. Full-stack web, architecture and IoT, game development. Press start.', style },
+    { title: 'Player BIOS: Wesley Ribeiro Barbosa, Senior Software Engineer, Tech Lead, 10+ years, founder of Bytecode Studio. Full-stack web, cloud on AWS, IoT and architecture, game development. Press start.', style },
   );
 }
 
@@ -87,7 +88,8 @@ function header(n, label, title) {
   // title: [text] marks the highlighted word, like the <em> of the blog
   const parts = title.split(/(\[[^\]]+\])/).filter(Boolean);
   const tspans = parts.map((p) => (p.startsWith('[') ? `<tspan fill="${C.faisca}">${esc(p.slice(1, -1))}</tspan>` : esc(p))).join('');
-  const style = `${fonts('mono', 'display')}`;
+  const style = `${fonts('mono', 'display')}
+text{font-variant-ligatures:none;font-feature-settings:'liga' 0,'clig' 0}`;
   return svg(
     W,
     H,
@@ -107,8 +109,8 @@ function player() {
     ['CLASS', [['Computer Engineer']]],
     ['ROLE', [['Senior Software Engineer & Tech Lead']]],
     ['XP', [['10+ years', C.faisca], [' of web and full-stack development']]],
-    ['PARTY LEAD', [['5 years', C.faisca], [' leading software teams']]],
-    ['COMMITS', [['15,000+', C.faisca], [' on GitHub']]],
+    ['PARTY LEAD', [['5+ years', C.faisca], [' leading software teams']]],
+    ['STACK', [['From IoT devices to cloud infrastructure']]],
     ['SIDE QUEST', [['Video games every day since age 6']]],
     ['SAVE POINT', [['Santa Rita do Sapucaí, Brazil']]],
   ];
@@ -141,9 +143,9 @@ ${body}
 <text x="${rx}" y="112" font-family="${F.mono}" font-size="14" letter-spacing="2.8" fill="${C.faisca}" class="ready">READY</text>
 <text x="${rx}" y="140" font-family="${F.mono}" font-size="11" letter-spacing="2.2" fill="${C.nevoa}">LV. 10+ · EXP</text>
 ${bar}
-<text x="${rx}" y="200" font-family="${F.mono}" font-size="11" letter-spacing="2.2" fill="${C.nevoa}">CO-OP · LEADS 5 YRS</text>
+<text x="${rx}" y="200" font-family="${F.mono}" font-size="11" letter-spacing="2.2" fill="${C.nevoa}">CO-OP · LEADS 5+ YRS</text>
 <text x="${rx}" y="222" font-family="${F.mono}" font-size="11" letter-spacing="2.2" fill="${C.nevoa}">CONTINUE? <tspan fill="${C.osso}">ALWAYS</tspan></text>`,
-    { title: 'Player card: Computer Engineer, Senior Software Engineer and Tech Lead, 10+ years of web and full-stack development, 5 years leading software teams, 15,000+ commits, video games every day since age 6, from Santa Rita do Sapucaí, Brazil.', style },
+    { title: 'Player card: Computer Engineer, Senior Software Engineer and Tech Lead, 10+ years of web and full-stack development, 5+ years leading software teams, from IoT devices to cloud infrastructure, video games every day since age 6, from Santa Rita do Sapucaí, Brazil.', style },
   );
 }
 
@@ -156,6 +158,7 @@ const ICONS = {
   lead: ['.#......', '.######.', '.######.', '.####...', '.#......', '.#......', '.#......', '###.....'],
   game: ['........', '.######.', '##.##.##', '#...#.##', '##.##.##', '########', '##....##', '#......#'],
   ai: ['...#....', '...#....', '..###...', '#######.', '..###...', '...#....', '...#....', '........'],
+  cloud: ['........', '...###..', '..#####.', '.######.', '########', '########', '.######.', '........'],
   lock: ['..####..', '.#....#.', '.#....#.', '########', '###..###', '###..###', '########', '########'],
 };
 function icon(name, x, y, px, fill) {
@@ -166,13 +169,13 @@ function icon(name, x, y, px, fill) {
 
 const SKILLS = [
   ['web', 'FULL-STACK WEB', '10+ YRS', ['Products end to end, from database to screen:', 'TypeScript, Node.js, React, React Native.']],
+  ['cloud', 'CLOUD & AWS', '', ['Scalable infrastructure on AWS: EC2, ECS,', 'RDS, S3, VPC, CloudWatch, CodeDeploy.']],
   ['arch', 'SOFTWARE ARCHITECTURE', '', ['Microservices, hexagonal architecture and', 'event-driven systems with Kafka and Redis.']],
   ['iot', 'IOT & EMBEDDED', '', ['MQTT brokers, IoT platforms, ESP32 and', 'Bluetooth LE, mesh network planning.']],
   ['ops', 'DEVOPS & OBSERVABILITY', '', ['Docker, CI/CD pipelines, centralized logs', 'with Elastic, identity with Keycloak.']],
-  ['lead', 'TECH LEADERSHIP', '5 YRS', ['Leading software teams: standards,', 'code review, planning and delivery.']],
+  ['lead', 'TECH LEADERSHIP', '5+ YRS', ['Leading software teams: standards,', 'code review, planning and delivery.']],
   ['game', 'GAME DEVELOPMENT', '', ['Browser games with no ready-made engine:', '3D, pixel art, synthesized audio, online.']],
   ['ai', 'AI & AGENTS', '', ['MCP servers, LLM integrations and', 'agent skills for coding tools.']],
-  ['lock', 'NEXT SKILL', '???', ['Loading...', '']],
 ];
 function skills() {
   const W = 840, tw = 412, th = 104, g = 16;
@@ -202,6 +205,42 @@ function skills() {
     title: 'Skill tree: ' + SKILLS.filter((s) => s[0] !== 'lock').map(([, t, tag, l]) => `${t}${tag ? ' (' + tag + ')' : ''}: ${l.join(' ')}`).join(' '),
     style,
   });
+}
+
+// ---------------------------------------------------------------------------------------------- cloud: AWS services with the official icons
+const AWS = [
+  ['Amazon-EC2', 'EC2', 'COMPUTE'],
+  ['Amazon-Elastic-Container-Service', 'ECS', 'CONTAINERS'],
+  ['AWS-Systems-Manager', 'SSM', 'SYSTEMS MANAGER'],
+  ['Amazon-RDS', 'RDS', 'DATABASE'],
+  ['Amazon-Simple-Storage-Service', 'S3', 'STORAGE'],
+  ['Amazon-CloudWatch', 'CloudWatch', 'MONITORING'],
+  ['Amazon-Virtual-Private-Cloud', 'VPC', 'NETWORKING'],
+  ['AWS-CodeDeploy', 'CodeDeploy', 'CI/CD'],
+  ['Amazon-Elastic-Container-Registry', 'ECR', 'CONTAINERS'],
+  ['Elastic-Load-Balancing', 'Load Balancing', 'NETWORKING'],
+  ['Amazon-Route-53', 'Route 53', 'DNS'],
+  ['AWS-Identity-and-Access-Management', 'IAM', 'SECURITY'],
+  ['AWS-Lambda', 'Lambda', 'SERVERLESS'],
+  ['Amazon-CloudFront', 'CloudFront', 'CDN'],
+  ['AWS-IoT-Core', 'IoT Core', 'IOT'],
+  ['AWS-CodePipeline', 'CodePipeline', 'CI/CD'],
+];
+function cloud() {
+  const W = 840, cols = 4, tw = 198, gx = 16, th = 72, gy = 12;
+  const H = Math.ceil(AWS.length / cols) * (th + gy) - gy;
+  let body = '';
+  AWS.forEach(([file, name, cat], i) => {
+    const x = (i % cols) * (tw + gx), y = Math.floor(i / cols) * (th + gy);
+    body += `<g class="tile" style="animation-delay:${(0.1 + i * 0.05).toFixed(2)}s">${pixelRect(x, y, tw, th, 4, `fill="${C.grafite}"`)}
+<image href="${dataUri('art/aws/' + file + '.svg').replace('image/svg', 'image/svg+xml')}" x="${x + 14}" y="${y + 14}" width="44" height="44"/>
+<text x="${x + 72}" y="${y + 34}" font-family="${F.text}" font-size="16" fill="${C.osso}">${esc(name)}</text>
+<text x="${x + 72}" y="${y + 54}" font-family="${F.mono}" font-size="10.5" letter-spacing="1.8" fill="${C.nevoa}">${esc(cat)}</text></g>`;
+  });
+  const style = `${fonts('mono', 'text')}
+.tile{animation:in .3s steps(3) backwards}
+@keyframes in{from{opacity:0}}`;
+  return svg(W, H, body, { title: 'AWS services: ' + AWS.map((a) => a[1]).join(', '), style });
 }
 
 // ---------------------------------------------------------------------------------------------- side quest: Bytecode Studio
@@ -318,10 +357,12 @@ function button(label, bg, fg, { arrow = false, ghost = false } = {}) {
 write('assets/boot.svg', boot());
 write('assets/h-01.svg', header(1, 'PLAYER ONE', 'Code by day, [worlds] by night.'));
 write('assets/h-02.svg', header(2, 'SKILL TREE', 'Skills [unlocked].'));
-write('assets/h-03.svg', header(3, 'SIDE QUEST', 'Founder of [Bytecode Studio].'));
-write('assets/h-04.svg', header(4, 'INVENTORY', "What's in the [bag]."));
+write('assets/h-03.svg', header(3, 'CLOUD', 'From the field to the [cloud].'));
+write('assets/h-04.svg', header(4, 'SIDE QUEST', 'Founder of [Bytecode Studio].'));
+write('assets/h-05.svg', header(5, 'INVENTORY', "What's in the [bag]."));
 write('assets/player.svg', player());
 write('assets/skills.svg', skills());
+write('assets/cloud.svg', cloud());
 write('assets/bytecode.svg', bytecode());
 for (const o of OSS) write('assets/' + o.file, oss(o));
 write('assets/inventory.svg', inventory());
