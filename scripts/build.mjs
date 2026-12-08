@@ -57,7 +57,6 @@ function boot() {
   const cx = W - 44 - 120, cy = 198;
   const logo = `<g class="logo" style="animation-delay:${(t * 0.35).toFixed(2)}s">
 <text x="${cx}" y="${cy}" text-anchor="middle" font-family="${F.arcade}" font-size="68" fill="${C.osso}">WRB</text>
-<rect x="${cx + 92}" y="${cy - 12}" width="12" height="12" fill="${C.faisca}" class="spark"/>
 <text x="${cx}" y="${cy + 44}" text-anchor="middle" class="m" font-size="12" letter-spacing="3.6" fill="${C.nevoa}">PLAYER 1</text></g>`;
   const style = `${fonts('mono', 'arcade')}
 .m{font-family:${F.mono};font-size:${size}px}
@@ -353,7 +352,7 @@ function button(label, bg, fg, { arrow = false, ghost = false } = {}) {
 }
 
 // ---------------------------------------------------------------------------------------------- write
-write('assets/boot.svg', boot());
+write('assets/intro.svg', boot());
 write('assets/h-01.svg', header(1, 'PLAYER ONE', 'Code by day, [worlds] by night.'));
 write('assets/h-02.svg', header(2, 'SKILL TREE', 'Skills [unlocked].'));
 write('assets/h-03.svg', header(3, 'CLOUD', 'From the field to the [cloud].'));

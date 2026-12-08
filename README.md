@@ -1,4 +1,4 @@
-<img src="assets/boot.svg" width="100%" alt="Player BIOS. Wesley Ribeiro Barbosa: Senior Software Engineer and Tech Lead, 10+ years, founder of Bytecode Studio. Skills: full-stack web, cloud on AWS, IoT and architecture, game development. Press start.">
+<img src="assets/intro.svg" width="100%" alt="Player BIOS. Wesley Ribeiro Barbosa: Senior Software Engineer and Tech Lead, 10+ years, founder of Bytecode Studio. Skills: full-stack web, cloud on AWS, IoT and architecture, game development. Press start.">
 
 <img src="assets/stats.svg" width="100%" alt="Contributions in the last 12 months, streaks and public repositories, updated every day.">
 
