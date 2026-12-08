@@ -4,7 +4,7 @@
 
 <br>
 
-<img src="assets/h-01.svg" width="100%" alt="Stage 01 / Player one: Code by day, worlds by night.">
+<img src="assets/h-player.svg" width="100%" alt="Stage 01 / Player one: Software, end to end.">
 
 <img src="assets/player.svg" width="100%" alt="Computer Engineer. Senior Software Engineer and Tech Lead. 10+ years of web and full-stack development, 5+ years leading software teams, from IoT devices to cloud infrastructure. Video games every day since age 6. Santa Rita do Sapucaí, Brazil.">
 

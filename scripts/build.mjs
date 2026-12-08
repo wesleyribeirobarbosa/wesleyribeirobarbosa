@@ -353,7 +353,7 @@ function button(label, bg, fg, { arrow = false, ghost = false } = {}) {
 
 // ---------------------------------------------------------------------------------------------- write
 write('assets/intro.svg', boot());
-write('assets/h-01.svg', header(1, 'PLAYER ONE', 'Code by day, [worlds] by night.'));
+write('assets/h-player.svg', header(1, 'PLAYER ONE', 'Software, end to [end].'));
 write('assets/h-02.svg', header(2, 'SKILL TREE', 'Skills [unlocked].'));
 write('assets/h-03.svg', header(3, 'CLOUD', 'From the field to the [cloud].'));
 write('assets/h-04.svg', header(4, 'SIDE QUEST', 'Founder of [Bytecode Studio].'));
