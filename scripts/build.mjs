@@ -1,6 +1,6 @@
-// Builds the static SVGs of the profile README in the Bytecode Studio look.
+// Builds the static SVGs of the profile README (in the Bytecode Studio visual language).
 //   node scripts/build.mjs        (the stats card is scripts/stats.mjs, run daily by the workflow)
-import { C, F, fonts, dataUri, esc, svg, pixelRect, pixelArrow, mark, brackets, TEXTURE, wrap, write } from './brand.mjs';
+import { C, F, fonts, esc, svg, pixelRect, pixelArrow, mark, brackets, TEXTURE, wrap, write } from './brand.mjs';
 
 const CW = 0.6364; // Departure Mono advance, in em
 
@@ -9,17 +9,18 @@ function boot() {
   const W = 840, H = 420, size = 15, cw = size * CW, x0 = 44, y0 = 50, lh = 24;
   const o = C.osso, n = C.nevoa, f = C.faisca, r = C.rosa;
   const lines = [
-    [['BYTECODE BIOS v2.026', o], ['   (c) Bytecode Studio', n]],
+    [['PLAYER BIOS v2.026', o], ['   (c) Wesley Ribeiro Barbosa', n]],
     [['MEMORY ............ ', n], ['640K ', o], ['OK', f], ['  (should be enough)', n]],
     [['LOADING PLAYER ONE...', o]],
     [['  NAME ............ ', n], ['WESLEY RIBEIRO BARBOSA', o]],
     [['  CLASS ........... ', n], ['SENIOR SOFTWARE ENGINEER', o]],
-    [['  ROLE ............ ', n], ['TECH LEAD · GAME DEVELOPER', o]],
-    [['  GUILD ........... ', n], ['FOUNDER @ BYTECODE STUDIO', f]],
-    [['SEARCHING CARTRIDGES...', o]],
-    [['  [BC-01] PRISMA ......... ', n], ['OK', f]],
-    [['  [BC-02] THE RAGE ....... ', n], ['OK', f]],
-    [['  [BC-03] HERO RUSH ...... ', n], ['LOCKED', r]],
+    [['  ROLE ............ ', n], ['TECH LEAD', f]],
+    [['  XP .............. ', n], ['10+ YEARS · 15,000+ COMMITS', o]],
+    [['  SIDE QUEST ...... ', n], ['FOUNDER @ BYTECODE STUDIO', o]],
+    [['CHECKING SKILLS...', o]],
+    [['  [01] FULL-STACK WEB ....... ', n], ['OK', f]],
+    [['  [02] ARCHITECTURE · IOT ... ', n], ['OK', f]],
+    [['  [03] GAME DEVELOPMENT ..... ', n], ['OK', f]],
     [['SPARK ............. ', n], ['ON', f]],
     [],
     [['PRESS START', o]],
@@ -53,10 +54,13 @@ function boot() {
     }
     t += dur + 0.07;
   });
-  const px = 6, mw = 26 * px, mh = 36 * px, mx = W - 44 - mw - 20, my = 70;
-  const logo = `<g class="logo" style="animation-delay:${(t * 0.35).toFixed(2)}s">${mark(mx, my, px)}</g>
-<text x="${mx + mw / 2}" y="${my + mh + 40}" text-anchor="middle" class="m" font-size="12" letter-spacing="3.6" fill="${C.nevoa}">BYTECODE STUDIO</text>`;
-  const style = `${fonts('mono')}
+  // monogram instead of a logo: the profile is about the player
+  const cx = W - 44 - 120, cy = 210;
+  const logo = `<g class="logo" style="animation-delay:${(t * 0.35).toFixed(2)}s">
+<text x="${cx}" y="${cy}" text-anchor="middle" font-family="${F.arcade}" font-size="68" fill="${C.osso}">WRB</text>
+<rect x="${cx + 92}" y="${cy - 12}" width="12" height="12" fill="${C.faisca}" class="spark"/>
+<text x="${cx}" y="${cy + 44}" text-anchor="middle" class="m" font-size="12" letter-spacing="3.6" fill="${C.nevoa}">PLAYER 1</text></g>`;
+  const style = `${fonts('mono', 'arcade')}
 .m{font-family:${F.mono};font-size:${size}px}
 .cursor{animation:blink 1s steps(1) infinite backwards}
 .spark{animation:blink 1.2s steps(1) infinite}
@@ -72,7 +76,7 @@ ${brackets(14, 14, W - 28, H - 28, 22, 3, C.faisca)}
 ${body}
 ${logo}
 <rect width="${W}" height="${H}" fill="url(#scan)"/>`,
-    { title: 'Bytecode BIOS: Wesley Ribeiro Barbosa, Senior Software Engineer, Tech Lead, Game Developer, founder of Bytecode Studio. Press start.', style },
+    { title: 'Player BIOS: Wesley Ribeiro Barbosa, Senior Software Engineer, Tech Lead, 10+ years, 15,000+ commits, founder of Bytecode Studio. Full-stack web, architecture and IoT, game development. Press start.', style },
   );
 }
 
@@ -102,7 +106,7 @@ function player() {
   const W = 840, H = 300;
   const rows = [
     ['CLASS', [['Computer Engineer']]],
-    ['DAY JOB', [['Tech Lead @ Nouvenn']]],
+    ['ROLE', [['Senior Software Engineer & Tech Lead']]],
     ['XP', [['10+ years', C.faisca], [' of web and full-stack development']]],
     ['PARTY LEAD', [['5 years', C.faisca], [' leading software teams']]],
     ['COMMITS', [['15,000+', C.faisca], [' on GitHub']]],
@@ -140,99 +144,86 @@ ${body}
 ${bar}
 <text x="${rx}" y="200" font-family="${F.mono}" font-size="11" letter-spacing="2.2" fill="${C.nevoa}">CO-OP · LEADS 5 YRS</text>
 <text x="${rx}" y="222" font-family="${F.mono}" font-size="11" letter-spacing="2.2" fill="${C.nevoa}">CONTINUE? <tspan fill="${C.osso}">ALWAYS</tspan></text>`,
-    { title: 'Player card: Computer Engineer, Tech Lead at Nouvenn, 10+ years of web and full-stack development, 5 years leading software teams, 15,000+ commits, video games every day since age 6, from Santa Rita do Sapucaí, Brazil.', style },
+    { title: 'Player card: Computer Engineer, Senior Software Engineer and Tech Lead, 10+ years of web and full-stack development, 5 years leading software teams, 15,000+ commits, video games every day since age 6, from Santa Rita do Sapucaí, Brazil.', style },
   );
 }
 
-// ---------------------------------------------------------------------------------------------- cartridges
-const CARTS = [
-  {
-    file: 'cart-prisma.svg', code: 'BC-01', name: 'Prisma', g: '#ffe08a', gt: C.void, shell: '#2a2350', hi: '#463a86',
-    label: 'art/prisma-label.webp', logo: 'art/prisma-logo.png', logoW: 0.78, fx: 'prism', pixel: true,
-    genre: 'Metroidvania · Puzzle · Isometric',
-    text: 'The world was standardized. You are Lumen, the last spark of light, and wherever your light reaches, color comes back.',
-    button: 'PLAY',
-  },
-  {
-    file: 'cart-the-rage.svg', code: 'BC-02', name: 'The Rage', g: '#e0262c', gt: C.osso, shell: '#2a0d10', hi: '#561419',
-    label: 'art/rage-label.webp', logo: 'art/rage-logo.png', logoW: 0.78, fx: 'rain',
-    genre: 'Survival · Extraction · Zombies · 3D',
-    text: 'The rage is back, faster and afraid of nothing. Get into the dead zone, grab what you can and call the extraction. Die and lose it all.',
-    button: 'PLAY',
-  },
-  {
-    file: 'cart-hero-rush.svg', code: 'BC-03', name: 'Hero Rush', g: '#d9a441', gt: C.void, shell: '#2b2112', hi: '#5a4320',
-    label: 'art/hero-label.webp', logo: 'art/hero-logo.webp', logoW: 0.92, fx: 'tape', soon: true,
-    genre: '2D Metroidvania · Dark fantasy',
-    text: 'Time stopped at 3:33. The dead did not. A gravedigger wakes up in his own grave with seven days to save his daughter.',
-    button: 'SOON',
-  },
-];
+// ---------------------------------------------------------------------------------------------- skill tree
+const ICONS = {
+  web: ['########', '#.#.#..#', '########', '#......#', '#..#...#', '#.#..#.#', '#..#...#', '########'],
+  arch: ['##....##', '##....##', '..#..#..', '...##...', '...##...', '..#..#..', '##....##', '##....##'],
+  iot: ['.#....#.', '#..##..#', '#.#..#.#', '..#..#..', '...##...', '...##...', '..####..', '.######.'],
+  ops: ['...##...', '.######.', '.##..##.', '##....##', '##....##', '.##..##.', '.######.', '...##...'],
+  lead: ['.#......', '.######.', '.######.', '.####...', '.#......', '.#......', '.#......', '###.....'],
+  game: ['........', '.######.', '##.##.##', '#...#.##', '##.##.##', '########', '##....##', '#......#'],
+  ai: ['...#....', '...#....', '..###...', '#######.', '..###...', '...#....', '...#....', '........'],
+  lock: ['..####..', '.#....#.', '.#....#.', '########', '###..###', '###..###', '########', '########'],
+};
+function icon(name, x, y, px, fill) {
+  let o = '';
+  ICONS[name].forEach((row, r) => [...row].forEach((ch, c) => ch === '#' && (o += `<rect x="${x + c * px}" y="${y + r * px}" width="${px}" height="${px}" fill="${fill}"/>`)));
+  return o;
+}
 
-function cart(c) {
-  const W = 300, BH = 349, H = 610;
-  const outline = `M0 0H260L300 40V216H290V244H300V${BH}H0V244H10V216H0Z`;
-  const L = { x: 22, y: 46, w: 256, h: 218 };
-  const logoSize = { 'art/prisma-logo.png': [400, 125], 'art/rage-logo.png': [400, 184], 'art/hero-logo.webp': [470, 222] }[c.logo];
-  const lw = L.w * c.logoW, lh = (lw * logoSize[1]) / logoSize[0];
-  const lx = L.x + (L.w - lw) / 2;
-  const ly = c.soon ? L.y + L.h * 0.18 : L.y + L.h - L.h * 0.14 - lh;
-  let fx = '';
-  if (c.fx === 'prism')
-    fx = `<rect x="${L.x - 300}" y="${L.y}" width="300" height="${L.h}" fill="url(#spectrum)" style="mix-blend-mode:color" opacity="0.4" class="sweep"/>`;
-  if (c.fx === 'rain')
-    fx = `<g class="rain" opacity="0.7">${Array.from({ length: 22 }, (_, i) => `<rect x="${L.x - 60 + i * 16}" y="${L.y - 60}" width="1" height="${L.h + 120}" fill="#c8dcff" opacity="0.18" transform="rotate(15 ${L.x - 60 + i * 16} ${L.y})"/>`).join('')}</g>`;
-  let tape = '';
-  if (c.fx === 'tape')
-    tape = `<g transform="rotate(-8 150 ${L.y + L.h * 0.68})"><rect x="-40" y="${L.y + L.h * 0.64 - 4}" width="380" height="34" fill="url(#tape)"/><text x="150" y="${L.y + L.h * 0.64 + 18}" text-anchor="middle" font-family="${F.mono}" font-size="14" letter-spacing="2.2" fill="${C.osso}" stroke="#000" stroke-width="3" paint-order="stroke">SOON · SOON · SOON · SOON</text></g>`;
-  const lines = wrap(c.text, 36);
-  const ty = BH + 130;
-  const by = ty + lines.length * 22 + 16;
-  const bw = c.soon ? 104 : 110;
-  const btn = c.soon
-    ? `${pixelRect(0, by, bw, 44, 4, `fill="${C.chumbo}"`)}<text x="${bw / 2}" y="${by + 27}" text-anchor="middle" font-family="${F.mono}" font-size="14" letter-spacing="1.8" fill="${C.nevoa}">${c.button}</text>`
-    : `${pixelRect(0, by, bw, 44, 4, `fill="${c.g}"`)}<text x="22" y="${by + 27}" font-family="${F.mono}" font-size="14" letter-spacing="1.8" fill="${c.gt}">${c.button}</text>${pixelArrow(78, by + 17, 8, c.gt)}`;
+const SKILLS = [
+  ['web', 'FULL-STACK WEB', '10+ YRS', ['Products end to end, from database to screen:', 'TypeScript, Node.js, React, React Native.']],
+  ['arch', 'SOFTWARE ARCHITECTURE', '', ['Microservices, hexagonal architecture and', 'event-driven systems with Kafka and Redis.']],
+  ['iot', 'IOT & EMBEDDED', '', ['MQTT brokers, IoT platforms, ESP32 and', 'Bluetooth LE, mesh network planning.']],
+  ['ops', 'DEVOPS & OBSERVABILITY', '', ['Docker, CI/CD pipelines, centralized logs', 'with Elastic, identity with Keycloak.']],
+  ['lead', 'TECH LEADERSHIP', '5 YRS', ['Leading software teams: standards,', 'code review, planning and delivery.']],
+  ['game', 'GAME DEVELOPMENT', '', ['Browser games with no ready-made engine:', '3D, pixel art, synthesized audio, online.']],
+  ['ai', 'AI & AGENTS', '', ['MCP servers, LLM integrations and', 'agent skills for coding tools.']],
+  ['lock', 'NEXT SKILL', '???', ['Loading...', '']],
+];
+function skills() {
+  const W = 840, tw = 412, th = 104, g = 16;
+  const rows = Math.ceil(SKILLS.length / 2);
+  const H = rows * (th + g) - g;
+  let body = '';
+  SKILLS.forEach(([ic, title, tag, lines], i) => {
+    const x = (i % 2) * (tw + g), y = Math.floor(i / 2) * (th + g);
+    const locked = ic === 'lock';
+    const ink = locked ? C.chumbo : C.faisca;
+    body += `<g class="tile" style="animation-delay:${(0.15 + i * 0.08).toFixed(2)}s">`;
+    body += locked
+      ? `<rect x="${x + 1}" y="${y + 1}" width="${tw - 2}" height="${th - 2}" fill="none" stroke="${C.chumbo}" stroke-width="2" stroke-dasharray="6 4"/>`
+      : `${pixelRect(x, y, tw, th, 4, `fill="${C.grafite}"`)}`;
+    body += `${pixelRect(x + 18, y + 22, 60, 60, 4, `fill="${locked ? C.carvao : C.void}"`)}${icon(ic, x + 24, y + 28, 6, ink)}`;
+    body += `<text x="${x + 98}" y="${y + 36}" font-family="${F.mono}" font-size="13" letter-spacing="1.8" fill="${locked ? C.nevoa : C.osso}">${esc(title)}</text>`;
+    if (tag) body += `<text x="${x + tw - 18}" y="${y + 36}" text-anchor="end" font-family="${F.mono}" font-size="11.5" letter-spacing="1.8" fill="${locked ? C.nevoa : C.faisca}">${esc(tag)}</text>`;
+    lines.forEach((l, k) => l && (body += `<text x="${x + 98}" y="${y + 62 + k * 20}" font-family="${F.text}" font-size="14.5" fill="${C.nevoa}"${locked ? ' class="blink"' : ''}>${esc(l)}</text>`));
+    body += '</g>';
+  });
+  const style = `${fonts('mono', 'text')}
+.tile{animation:in .3s steps(3) backwards}
+@keyframes in{from{opacity:0}}
+.blink{animation:blink 1.2s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}`;
+  return svg(W, H, body, {
+    title: 'Skill tree: ' + SKILLS.filter((s) => s[0] !== 'lock').map(([, t, tag, l]) => `${t}${tag ? ' (' + tag + ')' : ''}: ${l.join(' ')}`).join(' '),
+    style,
+  });
+}
+
+// ---------------------------------------------------------------------------------------------- side quest: Bytecode Studio
+function bytecode() {
+  const W = 840, H = 214, px = 4, mw = 26 * px, mh = 36 * px;
   const style = `${fonts('mono', 'display', 'text')}
-.sweep{animation:sweep 4.5s steps(30) infinite}
-@keyframes sweep{0%{transform:translateX(0)}60%,100%{transform:translateX(${L.w + 300}px)}}
-.rain{animation:rain .5s linear infinite}
-@keyframes rain{to{transform:translate(-8px,40px)}}`;
-  const H2 = by + 44;
+.spark{animation:blink 1.2s steps(1) infinite}
+@keyframes blink{0%{opacity:1}50%{opacity:0}}`;
   return svg(
     W,
-    H2,
-    `<defs>
-<linearGradient id="shell" x1="0" y1="0" x2="0.45" y2="1"><stop offset="0" stop-color="${c.hi}"/><stop offset="0.55" stop-color="${c.shell}"/></linearGradient>
-<linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0.75" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.35"/></linearGradient>
-<linearGradient id="spectrum" x1="0" x2="1"><stop offset="0" stop-color="#ff4d5e"/><stop offset=".2" stop-color="#ff9f1c"/><stop offset=".4" stop-color="#ffe14d"/><stop offset=".6" stop-color="#4dff88"/><stop offset=".8" stop-color="#4dc3ff"/><stop offset="1" stop-color="#8b5cff"/></linearGradient>
-<pattern id="tape" width="36" height="36" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="18" height="36" fill="${c.g}"/><rect x="18" width="18" height="36" fill="#1a1408"/></pattern>
-<pattern id="dash" width="10" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#fff" opacity="0.18"/></pattern>
-<pattern id="grip" width="16" height="34" patternUnits="userSpaceOnUse"><rect width="8" height="34" fill="#000" opacity="0.35"/><rect x="8" width="8" height="34" fill="#fff" opacity="0.05"/></pattern>
-<clipPath id="body"><path d="${outline}"/></clipPath>
-<clipPath id="lab"><rect x="${L.x}" y="${L.y}" width="${L.w}" height="${L.h}"/></clipPath>
-</defs>
-<g clip-path="url(#body)">
-<rect width="${W}" height="${BH}" fill="url(#shell)"/>
-<path d="${outline}" fill="none" stroke="#fff" stroke-opacity="0.06" stroke-width="8"/>
-<rect width="${W}" height="${BH}" fill="url(#shade)"/>
-<text x="22" y="26" font-family="${F.mono}" font-size="13" letter-spacing="1" fill="#fff" fill-opacity="0.45">${c.code}</text>
-<rect x="74" y="16" width="166" height="6" fill="url(#dash)"/>
-<rect x="${L.x - 6}" y="${L.y - 6}" width="${L.w + 12}" height="${L.h + 12}" fill="#fff" fill-opacity="0.06"/>
-<rect x="${L.x - 4}" y="${L.y - 4}" width="${L.w + 8}" height="${L.h + 8}" fill="#000" fill-opacity="0.6"/>
-<g clip-path="url(#lab)">
-<rect x="${L.x}" y="${L.y}" width="${L.w}" height="${L.h}" fill="#000"/>
-<image href="${dataUri(c.label)}" x="${L.x}" y="${L.y}" width="${L.w}" height="${L.h}" preserveAspectRatio="xMidYMid slice"/>
-${fx}
-<image href="${dataUri(c.logo)}" x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" width="${lw.toFixed(1)}" height="${lh.toFixed(1)}"${c.pixel ? ' style="image-rendering:pixelated"' : ''}${c.soon ? ' style="mix-blend-mode:screen"' : ''}/>
-</g>
-${tape}
-<rect x="22" y="${BH - 52}" width="256" height="34" fill="url(#grip)"/>
-</g>
-<text x="0" y="${BH + 46}" font-family="${F.mono}" font-size="12.5" fill="${c.g}">${esc(c.genre)}</text>
-<text x="0" y="${BH + 92}" font-family="${F.display}" font-size="36" fill="${C.osso}">${esc(c.name)}</text>
-${lines.map((l, i) => `<text x="0" y="${ty + i * 22}" font-family="${F.text}" font-size="15" fill="${C.osso}" fill-opacity="0.82">${esc(l)}</text>`).join('')}
-${btn}`,
-    { title: `${c.code} ${c.name}: ${c.genre}. ${c.text}`, style },
+    H,
+    `${TEXTURE}<rect width="${W}" height="${H}" fill="${C.void}"/><rect width="${W}" height="${H}" fill="url(#dots)"/>
+<rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" fill="none" stroke="${C.chumbo}"/>
+${brackets(10, 10, W - 20, H - 20, 16, 2, C.faisca)}
+${mark(40, (H - mh) / 2, px)}
+<text x="180" y="54" font-family="${F.mono}" font-size="12" letter-spacing="2.4" fill="${C.faisca}">BYTECODE STUDIO <tspan fill="${C.nevoa}">· FOUNDER</tspan></text>
+<text x="180" y="98" font-family="${F.display}" font-size="30" fill="${C.osso}">Games that open from a <tspan fill="${C.faisca}">link</tspan>.</text>
+<text x="180" y="132" font-family="${F.text}" font-size="16" fill="${C.osso}" fill-opacity="0.82">An indie studio making pixel art games for the browser, on desktop and mobile.</text>
+<text x="180" y="156" font-family="${F.text}" font-size="16" fill="${C.osso}" fill-opacity="0.82">No ready-made engine: loops, renderers, sound and music written by hand.</text>
+<text x="180" y="188" font-family="${F.mono}" font-size="11.5" letter-spacing="2.2" fill="${C.nevoa}">CARTRIDGES ........ <tspan fill="${C.faisca}">ALWAYS ONE MORE IN THE FORGE</tspan></text>`,
+    { title: 'Side quest: founder of Bytecode Studio, an indie studio making pixel art games that open from a link and run in the browser, on desktop and mobile.', style },
   );
 }
 
@@ -244,8 +235,8 @@ const GLYPHS = {
   sound: ['....####', '....#..#', '....#..#', '....#..#', '..###.##', '.#######', '.###.##.', '........'],
 };
 const OSS = [
-  { file: 'oss-touch.svg', name: 'bytecode-touch', glyph: 'touch', from: 'FROM THE RAGE', text: 'Virtual joystick and buttons that turn touches into keyboard and mouse.' },
-  { file: 'oss-loop.svg', name: 'bytecode-loop', glyph: 'loop', from: 'FROM PRISMA + THE RAGE', text: 'Fixed timestep, a judder-free frame cap for phones, background work.' },
+  { file: 'oss-touch.svg', name: 'bytecode-touch', glyph: 'touch', from: 'TOUCH CONTROLS', text: 'Virtual joystick and buttons that turn touches into keyboard and mouse.' },
+  { file: 'oss-loop.svg', name: 'bytecode-loop', glyph: 'loop', from: 'GAME LOOP', text: 'Fixed timestep, a judder-free frame cap for phones, background work.' },
   { file: 'oss-soundtrack.svg', name: 'bytecode-soundtrack', glyph: 'sound', from: 'AGENT SKILL', text: 'Game music as code: music theory and a tiny synth, for your agent.' },
 ];
 function oss(o) {
@@ -327,17 +318,15 @@ function button(label, bg, fg, { arrow = false, ghost = false } = {}) {
 // ---------------------------------------------------------------------------------------------- write
 write('assets/boot.svg', boot());
 write('assets/h-01.svg', header(1, 'PLAYER ONE', 'Code by day, [worlds] by night.'));
-write('assets/h-02.svg', header(2, 'THE GAMES', 'Pick your [cartridge].'));
-write('assets/h-03.svg', header(3, 'OPEN SOURCE', 'Pulled out of our [games].'));
+write('assets/h-02.svg', header(2, 'SKILL TREE', 'Skills [unlocked].'));
+write('assets/h-03.svg', header(3, 'SIDE QUEST', 'Founder of [Bytecode Studio].'));
 write('assets/h-04.svg', header(4, 'INVENTORY', "What's in the [bag]."));
 write('assets/h-05.svg', header(5, 'SAVE DATA', 'Progress [so far].'));
 write('assets/player.svg', player());
-for (const c of CARTS) write('assets/' + c.file, cart(c));
+write('assets/skills.svg', skills());
+write('assets/bytecode.svg', bytecode());
 for (const o of OSS) write('assets/' + o.file, oss(o));
 write('assets/inventory.svg', inventory());
 write('assets/press-start.svg', pressStart());
-write('assets/btn-the-rage.svg', button('PLAY THE RAGE', '#e0262c', C.osso, { arrow: true }));
-write('assets/btn-prisma.svg', button('PLAY PRISMA', '#ffe08a', C.void, { arrow: true }));
-write('assets/btn-site.svg', button('BYTECODESTUDIO.COMPANY', C.faisca, C.void));
-write('assets/btn-blog.svg', button('DEVLOG', null, C.osso, { ghost: true }));
-write('assets/btn-instagram.svg', button('@BYTECODE.STD', null, C.osso, { ghost: true }));
+write('assets/btn-bytecode.svg', button('BYTECODE STUDIO', C.faisca, C.void, { arrow: true }));
+write('assets/btn-github.svg', button('BYTECODE-STUDIO ON GITHUB', null, C.osso, { ghost: true }));
