@@ -1,4 +1,4 @@
-<img src="assets/intro.svg" width="100%" alt="Player BIOS. Wesley Ribeiro Barbosa: Senior Software Engineer and Tech Lead, 10+ years, founder of Bytecode Studio. Skills: full-stack web, cloud on AWS, IoT and architecture, game development. Press start.">
+<a href="https://wrb.company"><img src="assets/intro.svg" width="100%" alt="Player BIOS. Wesley Ribeiro Barbosa: Senior Software Engineer and Tech Lead, 10+ years, founder of Bytecode Studio. Skills: full-stack web, cloud on AWS, IoT and architecture, game development. Press start."></a>
 
 <img src="assets/stats.svg" width="100%" alt="Contributions in the last 12 months, streaks and public repositories, updated every day.">
 
@@ -48,6 +48,7 @@ Senior Software Engineer and Tech Lead with more than ten years building softwar
 </p>
 
 <p align="center">
+  <a href="https://wrb.company"><img src="assets/btn-site.svg" height="40" alt="wrb.company, my website"></a>
   <a href="https://bytecodestudio.company"><img src="assets/btn-bytecode.svg" height="40" alt="Bytecode Studio"></a>
   <a href="https://github.com/Bytecode-Studio"><img src="assets/btn-github.svg" height="40" alt="Bytecode-Studio on GitHub"></a>
 </p>

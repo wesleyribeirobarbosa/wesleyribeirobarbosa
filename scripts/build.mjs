@@ -365,5 +365,6 @@ write('assets/bytecode.svg', bytecode());
 for (const o of OSS) write('assets/' + o.file, oss(o));
 write('assets/inventory.svg', inventory());
 write('assets/press-start.svg', pressStart());
+write('assets/btn-site.svg', button('WRB.COMPANY', C.osso, C.void, { arrow: true }));
 write('assets/btn-bytecode.svg', button('BYTECODE STUDIO', C.faisca, C.void, { arrow: true }));
 write('assets/btn-github.svg', button('BYTECODE-STUDIO ON GITHUB', null, C.osso, { ghost: true }));
