@@ -6,7 +6,7 @@ const CW = 0.6364; // Departure Mono advance, in em
 
 // ---------------------------------------------------------------------------------------------- boot screen
 function boot() {
-  const W = 840, H = 420, size = 15, cw = size * CW, x0 = 44, y0 = 50, lh = 24;
+  const W = 840, H = 396, size = 15, cw = size * CW, x0 = 44, y0 = 50, lh = 24;
   const o = C.osso, n = C.nevoa, f = C.faisca, r = C.rosa;
   const lines = [
     [['PLAYER BIOS', o], ['   (c) Wesley Ribeiro Barbosa', n]],
@@ -21,7 +21,6 @@ function boot() {
     [['  [02] CLOUD · AWS .......... ', n], ['OK', f]],
     [['  [03] IOT · ARCHITECTURE ... ', n], ['OK', f]],
     [['  [04] GAME DEVELOPMENT ..... ', n], ['OK', f]],
-    [['SPARK ............. ', n], ['ON', f]],
     [],
     [['PRESS START', o]],
   ];
@@ -55,7 +54,7 @@ function boot() {
     t += dur + 0.07;
   });
   // monogram instead of a logo: the profile is about the player
-  const cx = W - 44 - 120, cy = 210;
+  const cx = W - 44 - 120, cy = 198;
   const logo = `<g class="logo" style="animation-delay:${(t * 0.35).toFixed(2)}s">
 <text x="${cx}" y="${cy}" text-anchor="middle" font-family="${F.arcade}" font-size="68" fill="${C.osso}">WRB</text>
 <rect x="${cx + 92}" y="${cy - 12}" width="12" height="12" fill="${C.faisca}" class="spark"/>
